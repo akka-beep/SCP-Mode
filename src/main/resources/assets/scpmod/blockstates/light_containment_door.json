@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "scpmod:block/light_containment_door_bottom"
+    },
+    "half=upper": {
+      "model": "scpmod:block/light_containment_door_top"
+    }
+  }
+}

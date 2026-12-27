@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "scpmod",
+  "version": "${version}",
+  "name": "SCP Foundation Containment",
+  "description": "Добавляет SCP-173, SCP-096, SCP-049, SCP-106, SCP-682, SCP-999, блоки комплекса, ключ-карты, двери и экипировку Фонда.",
+  "authors": [
+    "Site-19 Engineering"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/scpmod/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.scpfoundation.mod.ScpMod"
+    ],
+    "client": [
+      "net.scpfoundation.mod.client.ScpModClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.14.21",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_left",
+  "textures": {
+    "bottom": "scpmod:block/light_containment_door_bottom",
+    "top": "scpmod:block/light_containment_door_top"
+  }
+}
