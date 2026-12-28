@@ -21,6 +21,9 @@ public class ModArmorItem extends ArmorItem {
             if (this.getMaterial() == ModArmorMaterials.NVG && player.getEquippedStack(EquipmentSlot.HEAD) == stack) {
                 player.addStatusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 260, 0, false, false));
             }
+            if (this.getMaterial() == ModArmorMaterials.SCP_268 && player.getEquippedStack(EquipmentSlot.HEAD) == stack) {
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.INVISIBILITY, 260, 0, false, false));
+            }
             if (this.getMaterial() == ModArmorMaterials.HAZMAT && player.getEquippedStack(EquipmentSlot.CHEST) == stack) {
                 player.removeStatusEffect(StatusEffects.POISON);
             }

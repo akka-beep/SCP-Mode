@@ -1,11 +1,15 @@
 package net.scpfoundation.mod.entity;
 
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ai.goal.*;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
@@ -49,6 +53,13 @@ public class Scp173Entity extends HostileEntity {
         }
     }
 
+    @Override
+    public boolean tryAttack(Entity target) {
+        boolean hit = super.tryAttack(target);
+        if (hit) this.playAttackSound();
+        return hit;
+    }
+
     private boolean isObservedByAnyPlayer() {
         for (PlayerEntity player : this.getWorld().getPlayers()) {
             if (player.isCreative() || player.isSpectator()) continue;
@@ -60,5 +71,24 @@ public class Scp173Entity extends HostileEntity {
             }
         }
         return false;
+    }
+
+    protected void playAttackSound() {
+        this.playSound(SoundEvents.BLOCK_STONE_BREAK, 1.80f, 0.65f);
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.ENTITY_IRON_GOLEM_HURT;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 1.10f;
+    }
+
+    @Override
+    public float getSoundPitch() {
+        return 0.55f;
     }
 }

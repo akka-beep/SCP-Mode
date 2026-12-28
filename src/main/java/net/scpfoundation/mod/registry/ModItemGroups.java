@@ -31,8 +31,11 @@ public class ModItemGroups {
                         entries.add(ModItems.KEYCARD_L4);
                         entries.add(ModItems.KEYCARD_L5);
                         entries.add(ModItems.KEYCARD_OMNI);
+                        entries.add(ModItems.SCP_HANDBOOK);
                         entries.add(ModItems.CONTAINMENT_BATON);
                         entries.add(ModItems.SCP_500);
+                        entries.add(ModItems.SCP_714);
+                        entries.add(ModItems.SCP_268);
                         entries.add(ModItems.NVG_GOGGLES);
                         entries.add(ModItems.SNAV_TRACKER);
                         entries.add(ModItems.MTF_HELMET);
@@ -49,6 +52,21 @@ public class ModItemGroups {
                         entries.add(ModItems.SCP_106_SPAWN_EGG);
                         entries.add(ModItems.SCP_682_SPAWN_EGG);
                         entries.add(ModItems.SCP_999_SPAWN_EGG);
+                        entries.add(ModItems.SCP_079_SPAWN_EGG);
+                        entries.add(ModItems.SCP_939_SPAWN_EGG);
+                        entries.add(ModItems.SCP_3008_2_SPAWN_EGG);
+                        entries.add(ModItems.SCP_035_SPAWN_EGG);
+                        entries.add(ModItems.SCP_087_SPAWN_EGG);
+                        entries.add(ModItems.SCP_1471_SPAWN_EGG);
+                        entries.add(ModItems.SCP_058_SPAWN_EGG);
+                        entries.add(ModItems.SCP_610_SPAWN_EGG);
+                        entries.add(ModItems.SCP_1048_SPAWN_EGG);
+                        entries.add(ModItems.SCP_082_SPAWN_EGG);
+                        entries.add(ModItems.SCP_457_SPAWN_EGG);
+                        entries.add(ModItems.SCP_3199_SPAWN_EGG);
+                        entries.add(ModItems.SCP_066_SPAWN_EGG);
+                        entries.add(ModItems.SCP_2521_SPAWN_EGG);
+                        entries.add(ModItems.SCP_131_SPAWN_EGG);
                     })
                     .build()
     );

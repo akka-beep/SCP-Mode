@@ -17,8 +17,11 @@ public class ModItems {
     public static final Item KEYCARD_L5 = register("keycard_l5", new KeycardItem(new FabricItemSettings().maxCount(1), 5));
     public static final Item KEYCARD_OMNI = register("keycard_omni", new KeycardItem(new FabricItemSettings().maxCount(1), 6));
 
+    public static final Item SCP_HANDBOOK = register("scp_handbook", new ScpHandbookItem(new FabricItemSettings().maxCount(1)));
     public static final Item CONTAINMENT_BATON = register("containment_baton", new ContainmentBatonItem(new FabricItemSettings().maxDamage(420)));
     public static final Item SCP_500 = register("scp_500", new Scp500Item(new FabricItemSettings().maxCount(16)));
+    public static final Item SCP_714 = register("scp_714", new Scp714Item(new FabricItemSettings().maxCount(1)));
+    public static final Item SCP_268 = register("scp_268", new ModArmorItem(ModArmorMaterials.SCP_268, ArmorItem.Type.HELMET, new FabricItemSettings()));
     public static final Item NVG_GOGGLES = register("nvg_goggles", new ModArmorItem(ModArmorMaterials.NVG, ArmorItem.Type.HELMET, new FabricItemSettings()));
     public static final Item SNAV_TRACKER = register("snav_tracker", new SnavTrackerItem(new FabricItemSettings().maxDamage(160)));
     public static final Item MTF_HELMET = register("mtf_helmet", new ArmorItem(ModArmorMaterials.MTF, ArmorItem.Type.HELMET, new FabricItemSettings()));
@@ -36,6 +39,21 @@ public class ModItems {
     public static final Item SCP_106_SPAWN_EGG = register("scp_106_spawn_egg", new SpawnEggItem(ModEntities.SCP_106, 0x1B1A19, 0x543A28, new FabricItemSettings()));
     public static final Item SCP_682_SPAWN_EGG = register("scp_682_spawn_egg", new SpawnEggItem(ModEntities.SCP_682, 0x4B5540, 0x9CA390, new FabricItemSettings()));
     public static final Item SCP_999_SPAWN_EGG = register("scp_999_spawn_egg", new SpawnEggItem(ModEntities.SCP_999, 0xF28F29, 0xFFD18A, new FabricItemSettings()));
+    public static final Item SCP_079_SPAWN_EGG = register("scp_079_spawn_egg", new SpawnEggItem(ModEntities.SCP_079, 0xC8BFA6, 0x2E6B38, new FabricItemSettings()));
+    public static final Item SCP_939_SPAWN_EGG = register("scp_939_spawn_egg", new SpawnEggItem(ModEntities.SCP_939, 0x8F2420, 0xEAE1CC, new FabricItemSettings()));
+    public static final Item SCP_3008_2_SPAWN_EGG = register("scp_3008_2_spawn_egg", new SpawnEggItem(ModEntities.SCP_3008_2, 0xE3C336, 0x2957A4, new FabricItemSettings()));
+    public static final Item SCP_035_SPAWN_EGG = register("scp_035_spawn_egg", new SpawnEggItem(ModEntities.SCP_035, 0xEDE9DE, 0x141214, new FabricItemSettings()));
+    public static final Item SCP_087_SPAWN_EGG = register("scp_087_spawn_egg", new SpawnEggItem(ModEntities.SCP_087, 0x111216, 0xD8DBE0, new FabricItemSettings()));
+    public static final Item SCP_1471_SPAWN_EGG = register("scp_1471_spawn_egg", new SpawnEggItem(ModEntities.SCP_1471, 0x1A1A1E, 0xE6E0D2, new FabricItemSettings()));
+    public static final Item SCP_058_SPAWN_EGG = register("scp_058_spawn_egg", new SpawnEggItem(ModEntities.SCP_058, 0x781D1E, 0x2A1819, new FabricItemSettings()));
+    public static final Item SCP_610_SPAWN_EGG = register("scp_610_spawn_egg", new SpawnEggItem(ModEntities.SCP_610, 0x8C352E, 0xE3B09F, new FabricItemSettings()));
+    public static final Item SCP_1048_SPAWN_EGG = register("scp_1048_spawn_egg", new SpawnEggItem(ModEntities.SCP_1048, 0xA6784C, 0xE0C39C, new FabricItemSettings()));
+    public static final Item SCP_082_SPAWN_EGG = register("scp_082_spawn_egg", new SpawnEggItem(ModEntities.SCP_082, 0x523438, 0xC8A48C, new FabricItemSettings()));
+    public static final Item SCP_457_SPAWN_EGG = register("scp_457_spawn_egg", new SpawnEggItem(ModEntities.SCP_457, 0xE85B1C, 0xFFE16B, new FabricItemSettings()));
+    public static final Item SCP_3199_SPAWN_EGG = register("scp_3199_spawn_egg", new SpawnEggItem(ModEntities.SCP_3199, 0xE2C9B8, 0x8A3E36, new FabricItemSettings()));
+    public static final Item SCP_066_SPAWN_EGG = register("scp_066_spawn_egg", new SpawnEggItem(ModEntities.SCP_066, 0x9E1F22, 0xF2ECE1, new FabricItemSettings()));
+    public static final Item SCP_2521_SPAWN_EGG = register("scp_2521_spawn_egg", new SpawnEggItem(ModEntities.SCP_2521, 0x0E0E12, 0xD6456B, new FabricItemSettings()));
+    public static final Item SCP_131_SPAWN_EGG = register("scp_131_spawn_egg", new SpawnEggItem(ModEntities.SCP_131, 0xE8832A, 0x2C6FA6, new FabricItemSettings()));
 
     private static Item register(String name, Item item) {
         return Registry.register(Registries.ITEM, ScpMod.id(name), item);

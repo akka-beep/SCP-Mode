@@ -6,6 +6,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.*;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.HostileEntity;
@@ -13,6 +14,8 @@ import net.minecraft.entity.mob.ZombieEntity;
 import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.world.World;
 
@@ -45,6 +48,7 @@ public class Scp049Entity extends HostileEntity {
         boolean hit = super.tryAttack(target);
         if (hit && target instanceof LivingEntity living) {
             living.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, 100, 1));
+            this.playAttackSound();
         }
         return hit;
     }
@@ -61,5 +65,24 @@ public class Scp049Entity extends HostileEntity {
             }
         }
         return super.onKilledOther(world, other);
+    }
+
+    protected void playAttackSound() {
+        this.playSound(SoundEvents.ENTITY_EVOKER_PREPARE_ATTACK, 1.20f, 0.70f);
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.ENTITY_ZOMBIE_HURT;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 1.00f;
+    }
+
+    @Override
+    public float getSoundPitch() {
+        return 0.65f;
     }
 }

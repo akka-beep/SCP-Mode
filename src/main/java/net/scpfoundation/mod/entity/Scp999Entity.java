@@ -4,11 +4,14 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ai.goal.*;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.PathAwareEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.world.World;
 
 public class Scp999Entity extends PathAwareEntity {
@@ -51,8 +54,28 @@ public class Scp999Entity extends PathAwareEntity {
                     player.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, 100, 0));
                     player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 160, 0));
                     this.getNavigation().startMovingTo(player, 1.1);
+                    if (this.age % 120 == 0) this.playAttackSound();
                 }
             }
         }
+    }
+
+    protected void playAttackSound() {
+        this.playSound(SoundEvents.ENTITY_CAT_PURR, 0.80f, 1.50f);
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.ENTITY_SLIME_HURT;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 0.90f;
+    }
+
+    @Override
+    public float getSoundPitch() {
+        return 1.65f;
     }
 }

@@ -1,13 +1,16 @@
 package net.scpfoundation.mod.entity;
 
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ai.goal.*;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
@@ -52,7 +55,7 @@ public class Scp096Entity extends HostileEntity {
                 if (look.dotProduct(toFace) > 0.94 && player.canSee(this)) {
                     triggerTarget = player;
                     agitationTimer = 1;
-                    this.playSound(SoundEvents.ENTITY_ENDERMAN_SCREAM, 1.6f, 0.6f);
+                    this.playAttackSound();
                     break;
                 }
             }
@@ -63,12 +66,38 @@ public class Scp096Entity extends HostileEntity {
                 enraged = true;
                 this.setTarget(triggerTarget);
                 this.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, 600, 1));
-                this.playSound(SoundEvents.ENTITY_RAVAGER_ROAR, 2.0f, 0.85f);
+                this.playAttackSound();
             }
         } else if (enraged && (this.getTarget() == null || !this.getTarget().isAlive())) {
             enraged = false;
             agitationTimer = 0;
             triggerTarget = null;
         }
+    }
+
+    @Override
+    public boolean tryAttack(Entity target) {
+        boolean hit = super.tryAttack(target);
+        if (hit) this.playAttackSound();
+        return hit;
+    }
+
+    protected void playAttackSound() {
+        this.playSound(SoundEvents.ENTITY_ENDERMAN_SCREAM, 2.20f, 0.55f);
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.ENTITY_GHAST_SCREAM;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 1.60f;
+    }
+
+    @Override
+    public float getSoundPitch() {
+        return 0.70f;
     }
 }

@@ -1,5 +1,6 @@
 package net.scpfoundation.mod.entity;
 
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ai.goal.*;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
@@ -8,6 +9,8 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.passive.PassiveEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.world.World;
 
 public class Scp682Entity extends HostileEntity {
@@ -47,6 +50,13 @@ public class Scp682Entity extends HostileEntity {
     }
 
     @Override
+    public boolean tryAttack(Entity target) {
+        boolean hit = super.tryAttack(target);
+        if (hit) this.playAttackSound();
+        return hit;
+    }
+
+    @Override
     public boolean damage(DamageSource source, float amount) {
         String name = source.getName();
         if (name.equals(lastDamageType)) {
@@ -57,5 +67,24 @@ public class Scp682Entity extends HostileEntity {
             repeatHits = 0;
         }
         return super.damage(source, amount);
+    }
+
+    protected void playAttackSound() {
+        this.playSound(SoundEvents.ENTITY_WARDEN_ROAR, 2.50f, 0.50f);
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.ENTITY_WARDEN_HURT;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 1.80f;
+    }
+
+    @Override
+    public float getSoundPitch() {
+        return 0.55f;
     }
 }

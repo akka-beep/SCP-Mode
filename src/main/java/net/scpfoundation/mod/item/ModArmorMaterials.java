@@ -11,7 +11,8 @@ import java.util.function.Supplier;
 public enum ModArmorMaterials implements ArmorMaterial {
     MTF("mtf", 28, new int[]{3, 6, 8, 3}, 12, SoundEvents.ITEM_ARMOR_EQUIP_IRON, 1.5f, 0.05f, () -> Ingredient.ofItems(Items.IRON_INGOT)),
     HAZMAT("hazmat", 18, new int[]{2, 4, 5, 2}, 9, SoundEvents.ITEM_ARMOR_EQUIP_LEATHER, 0.0f, 0.0f, () -> Ingredient.ofItems(Items.LEATHER)),
-    NVG("nvg", 16, new int[]{2, 0, 0, 0}, 10, SoundEvents.ITEM_ARMOR_EQUIP_IRON, 0.0f, 0.0f, () -> Ingredient.ofItems(Items.IRON_INGOT));
+    NVG("nvg", 16, new int[]{2, 0, 0, 0}, 10, SoundEvents.ITEM_ARMOR_EQUIP_IRON, 0.0f, 0.0f, () -> Ingredient.ofItems(Items.IRON_INGOT)),
+    SCP_268("scp_268", 22, new int[]{2, 0, 0, 0}, 10, SoundEvents.ITEM_ARMOR_EQUIP_LEATHER, 0.0f, 0.0f, () -> Ingredient.ofItems(Items.BROWN_WOOL));
 
     private static final int[] BASE_DURABILITY = {13, 15, 16, 11};
     private final String name;

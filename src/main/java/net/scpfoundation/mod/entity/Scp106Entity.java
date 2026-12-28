@@ -6,11 +6,13 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.*;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.world.World;
@@ -51,7 +53,7 @@ public class Scp106Entity extends HostileEntity {
             double tx = target.getX() + (this.random.nextDouble() - 0.5) * 3.0;
             double tz = target.getZ() + (this.random.nextDouble() - 0.5) * 3.0;
             this.teleport(tx, target.getY(), tz);
-            this.playSound(SoundEvents.ENTITY_ENDERMAN_TELEPORT, 1.0f, 0.5f);
+            this.playAttackSound();
         }
     }
 
@@ -59,6 +61,7 @@ public class Scp106Entity extends HostileEntity {
     public boolean tryAttack(Entity target) {
         boolean hit = super.tryAttack(target);
         if (hit && target instanceof LivingEntity living) {
+            this.playAttackSound();
             living.addStatusEffect(new StatusEffectInstance(StatusEffects.WITHER, 120, 1));
             living.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 100, 1));
             if (living instanceof ServerPlayerEntity player && this.random.nextFloat() < 0.25f) {
@@ -70,5 +73,24 @@ public class Scp106Entity extends HostileEntity {
             }
         }
         return hit;
+    }
+
+    protected void playAttackSound() {
+        this.playSound(SoundEvents.ENTITY_ENDERMAN_TELEPORT, 1.30f, 0.45f);
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.ENTITY_SLIME_SQUISH;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 1.20f;
+    }
+
+    @Override
+    public float getSoundPitch() {
+        return 0.45f;
     }
 }
