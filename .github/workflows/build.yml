@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,22 +15,34 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Verify project root structure
+        run: |
+          if [ ! -f "build.gradle" ] || [ ! -f "settings.gradle" ]; then
+            echo "ERROR: build.gradle not found in repository root. Upload the contents of the ZIP folder directly to the repo root."
+            ls -la
+            exit 1
+          fi
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Gradle
+      - name: Set up Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.5'
+          gradle-version: '8.7'
+          validate-wrappers: false
 
       - name: Build Mod JAR
-        run: gradle build --no-daemon
+        run: gradle build --no-daemon --stacktrace
 
       - name: Upload Mod JAR Artifact
         uses: actions/upload-artifact@v4
         with:
           name: scpmod-0.25-fabric-1.20.1
-          path: build/libs/*.jar
+          if-no-files-found: error
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar

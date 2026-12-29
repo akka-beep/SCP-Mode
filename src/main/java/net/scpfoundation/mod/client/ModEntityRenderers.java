@@ -25,4 +25,10 @@ public class ModEntityRenderers {
     public static final EntityModelLayer SCP_066_LAYER = new EntityModelLayer(ScpMod.id("scp_066"), "main");
     public static final EntityModelLayer SCP_2521_LAYER = new EntityModelLayer(ScpMod.id("scp_2521"), "main");
     public static final EntityModelLayer SCP_131_LAYER = new EntityModelLayer(ScpMod.id("scp_131"), "main");
+    public static final EntityModelLayer SCP_008_LAYER = new EntityModelLayer(ScpMod.id("scp_008"), "main");
+    public static final EntityModelLayer SCP_303_LAYER = new EntityModelLayer(ScpMod.id("scp_303"), "main");
+    public static final EntityModelLayer SCP_966_LAYER = new EntityModelLayer(ScpMod.id("scp_966"), "main");
+    public static final EntityModelLayer SCP_012_LAYER = new EntityModelLayer(ScpMod.id("scp_012"), "main");
+    public static final EntityModelLayer SCP_914_LAYER = new EntityModelLayer(ScpMod.id("scp_914"), "main");
+    public static final EntityModelLayer SCP_1025_LAYER = new EntityModelLayer(ScpMod.id("scp_1025"), "main");
 }

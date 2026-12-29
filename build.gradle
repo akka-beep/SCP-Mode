@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.5-SNAPSHOT'
+    id 'fabric-loom' version '1.6.12'
     id 'maven-publish'
 }
 
@@ -11,6 +11,10 @@ base {
 }
 
 repositories {
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
     mavenCentral()
 }
 
@@ -30,6 +34,7 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
     it.options.release = 17
+    it.options.encoding = 'UTF-8'
 }
 
 java {

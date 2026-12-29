@@ -33,6 +33,12 @@ import net.scpfoundation.mod.entity.Scp3199Entity;
 import net.scpfoundation.mod.entity.Scp066Entity;
 import net.scpfoundation.mod.entity.Scp2521Entity;
 import net.scpfoundation.mod.entity.Scp131Entity;
+import net.scpfoundation.mod.entity.Scp008Entity;
+import net.scpfoundation.mod.entity.Scp303Entity;
+import net.scpfoundation.mod.entity.Scp966Entity;
+import net.scpfoundation.mod.entity.Scp012Entity;
+import net.scpfoundation.mod.entity.Scp914Entity;
+import net.scpfoundation.mod.entity.Scp1025Entity;
 
 public class ScpMod implements ModInitializer {
     public static final String MOD_ID = "scpmod";
@@ -71,6 +77,12 @@ public class ScpMod implements ModInitializer {
         FabricDefaultAttributeRegistry.register(ModEntities.SCP_066, Scp066Entity.createAttributes());
         FabricDefaultAttributeRegistry.register(ModEntities.SCP_2521, Scp2521Entity.createAttributes());
         FabricDefaultAttributeRegistry.register(ModEntities.SCP_131, Scp131Entity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ModEntities.SCP_008, Scp008Entity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ModEntities.SCP_303, Scp303Entity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ModEntities.SCP_966, Scp966Entity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ModEntities.SCP_012, Scp012Entity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ModEntities.SCP_914, Scp914Entity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ModEntities.SCP_1025, Scp1025Entity.createAttributes());
 
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), SpawnGroup.MONSTER, ModEntities.SCP_173, 18, 1, 1);
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), SpawnGroup.MONSTER, ModEntities.SCP_096, 12, 1, 1);
@@ -93,5 +105,8 @@ public class ScpMod implements ModInitializer {
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), SpawnGroup.MONSTER, ModEntities.SCP_066, 10, 1, 1);
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), SpawnGroup.MONSTER, ModEntities.SCP_2521, 5, 1, 1);
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), SpawnGroup.CREATURE, ModEntities.SCP_131, 20, 1, 1);
+        BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), SpawnGroup.MONSTER, ModEntities.SCP_008, 10, 1, 1);
+        BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), SpawnGroup.MONSTER, ModEntities.SCP_303, 8, 1, 1);
+        BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), SpawnGroup.MONSTER, ModEntities.SCP_966, 10, 1, 1);
     }
 }

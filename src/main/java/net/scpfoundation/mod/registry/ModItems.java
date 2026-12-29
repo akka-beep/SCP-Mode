@@ -54,6 +54,12 @@ public class ModItems {
     public static final Item SCP_066_SPAWN_EGG = register("scp_066_spawn_egg", new SpawnEggItem(ModEntities.SCP_066, 0x9E1F22, 0xF2ECE1, new FabricItemSettings()));
     public static final Item SCP_2521_SPAWN_EGG = register("scp_2521_spawn_egg", new SpawnEggItem(ModEntities.SCP_2521, 0x0E0E12, 0xD6456B, new FabricItemSettings()));
     public static final Item SCP_131_SPAWN_EGG = register("scp_131_spawn_egg", new SpawnEggItem(ModEntities.SCP_131, 0xE8832A, 0x2C6FA6, new FabricItemSettings()));
+    public static final Item SCP_008_SPAWN_EGG = register("scp_008_spawn_egg", new SpawnEggItem(ModEntities.SCP_008, 0x6E7F5E, 0xC86D28, new FabricItemSettings()));
+    public static final Item SCP_303_SPAWN_EGG = register("scp_303_spawn_egg", new SpawnEggItem(ModEntities.SCP_303, 0x8C5642, 0xE3D9C6, new FabricItemSettings()));
+    public static final Item SCP_966_SPAWN_EGG = register("scp_966_spawn_egg", new SpawnEggItem(ModEntities.SCP_966, 0xC6CCD4, 0x4B5566, new FabricItemSettings()));
+    public static final Item SCP_012_SPAWN_EGG = register("scp_012_spawn_egg", new SpawnEggItem(ModEntities.SCP_012, 0xE3D4B3, 0x7A1A1A, new FabricItemSettings()));
+    public static final Item SCP_914_SPAWN_EGG = register("scp_914_spawn_egg", new SpawnEggItem(ModEntities.SCP_914, 0x4A4E57, 0xC89B46, new FabricItemSettings()));
+    public static final Item SCP_1025_SPAWN_EGG = register("scp_1025_spawn_egg", new SpawnEggItem(ModEntities.SCP_1025, 0x6B242B, 0xD8BA70, new FabricItemSettings()));
 
     private static Item register(String name, Item item) {
         return Registry.register(Registries.ITEM, ScpMod.id(name), item);

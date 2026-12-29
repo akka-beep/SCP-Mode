@@ -29,6 +29,12 @@ import net.scpfoundation.mod.client.model.Scp3199Model;
 import net.scpfoundation.mod.client.model.Scp066Model;
 import net.scpfoundation.mod.client.model.Scp2521Model;
 import net.scpfoundation.mod.client.model.Scp131Model;
+import net.scpfoundation.mod.client.model.Scp008Model;
+import net.scpfoundation.mod.client.model.Scp303Model;
+import net.scpfoundation.mod.client.model.Scp966Model;
+import net.scpfoundation.mod.client.model.Scp012Model;
+import net.scpfoundation.mod.client.model.Scp914Model;
+import net.scpfoundation.mod.client.model.Scp1025Model;
 
 public class ScpModClient implements ClientModInitializer {
     @Override
@@ -61,6 +67,12 @@ public class ScpModClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(ModEntityRenderers.SCP_066_LAYER, Scp066Model::getTexturedModelData);
         EntityModelLayerRegistry.registerModelLayer(ModEntityRenderers.SCP_2521_LAYER, Scp2521Model::getTexturedModelData);
         EntityModelLayerRegistry.registerModelLayer(ModEntityRenderers.SCP_131_LAYER, Scp131Model::getTexturedModelData);
+        EntityModelLayerRegistry.registerModelLayer(ModEntityRenderers.SCP_008_LAYER, Scp008Model::getTexturedModelData);
+        EntityModelLayerRegistry.registerModelLayer(ModEntityRenderers.SCP_303_LAYER, Scp303Model::getTexturedModelData);
+        EntityModelLayerRegistry.registerModelLayer(ModEntityRenderers.SCP_966_LAYER, Scp966Model::getTexturedModelData);
+        EntityModelLayerRegistry.registerModelLayer(ModEntityRenderers.SCP_012_LAYER, Scp012Model::getTexturedModelData);
+        EntityModelLayerRegistry.registerModelLayer(ModEntityRenderers.SCP_914_LAYER, Scp914Model::getTexturedModelData);
+        EntityModelLayerRegistry.registerModelLayer(ModEntityRenderers.SCP_1025_LAYER, Scp1025Model::getTexturedModelData);
         EntityRendererRegistry.register(ModEntities.SCP_173, ctx -> new ScpEntityRenderer<>(ctx, new Scp173Model(ctx.getPart(ModEntityRenderers.SCP_173_LAYER)), ScpMod.id("textures/entity/scp_173.png"), 0.52f, false, 0.890f));
         EntityRendererRegistry.register(ModEntities.SCP_096, ctx -> new ScpEntityRenderer<>(ctx, new Scp096Model(ctx.getPart(ModEntityRenderers.SCP_096_LAYER)), ScpMod.id("textures/entity/scp_096.png"), 0.48f, false, 1.020f));
         EntityRendererRegistry.register(ModEntities.SCP_049, ctx -> new ScpEntityRenderer<>(ctx, new Scp049Model(ctx.getPart(ModEntityRenderers.SCP_049_LAYER)), ScpMod.id("textures/entity/scp_049.png"), 0.50f, false, 0.960f));
@@ -82,5 +94,11 @@ public class ScpModClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.SCP_066, ctx -> new ScpEntityRenderer<>(ctx, new Scp066Model(ctx.getPart(ModEntityRenderers.SCP_066_LAYER)), ScpMod.id("textures/entity/scp_066.png"), 0.24f, false, 0.350f));
         EntityRendererRegistry.register(ModEntities.SCP_2521, ctx -> new ScpEntityRenderer<>(ctx, new Scp2521Model(ctx.getPart(ModEntityRenderers.SCP_2521_LAYER)), ScpMod.id("textures/entity/scp_2521.png"), 0.50f, false, 0.860f));
         EntityRendererRegistry.register(ModEntities.SCP_131, ctx -> new ScpEntityRenderer<>(ctx, new Scp131Model(ctx.getPart(ModEntityRenderers.SCP_131_LAYER)), ScpMod.id("textures/entity/scp_131.png"), 0.20f, false, 0.420f));
+        EntityRendererRegistry.register(ModEntities.SCP_008, ctx -> new ScpEntityRenderer<>(ctx, new Scp008Model(ctx.getPart(ModEntityRenderers.SCP_008_LAYER)), ScpMod.id("textures/entity/scp_008.png"), 0.48f, false, 1.000f));
+        EntityRendererRegistry.register(ModEntities.SCP_303, ctx -> new ScpEntityRenderer<>(ctx, new Scp303Model(ctx.getPart(ModEntityRenderers.SCP_303_LAYER)), ScpMod.id("textures/entity/scp_303.png"), 0.46f, false, 1.020f));
+        EntityRendererRegistry.register(ModEntities.SCP_966, ctx -> new ScpEntityRenderer<>(ctx, new Scp966Model(ctx.getPart(ModEntityRenderers.SCP_966_LAYER)), ScpMod.id("textures/entity/scp_966.png"), 0.42f, true, 1.000f));
+        EntityRendererRegistry.register(ModEntities.SCP_012, ctx -> new ScpEntityRenderer<>(ctx, new Scp012Model(ctx.getPart(ModEntityRenderers.SCP_012_LAYER)), ScpMod.id("textures/entity/scp_012.png"), 0.40f, false, 0.920f));
+        EntityRendererRegistry.register(ModEntities.SCP_914, ctx -> new ScpEntityRenderer<>(ctx, new Scp914Model(ctx.getPart(ModEntityRenderers.SCP_914_LAYER)), ScpMod.id("textures/entity/scp_914.png"), 1.15f, false, 1.120f));
+        EntityRendererRegistry.register(ModEntities.SCP_1025, ctx -> new ScpEntityRenderer<>(ctx, new Scp1025Model(ctx.getPart(ModEntityRenderers.SCP_1025_LAYER)), ScpMod.id("textures/entity/scp_1025.png"), 0.38f, false, 0.720f));
     }
 }

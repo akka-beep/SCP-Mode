@@ -67,6 +67,12 @@ public class ModItemGroups {
                         entries.add(ModItems.SCP_066_SPAWN_EGG);
                         entries.add(ModItems.SCP_2521_SPAWN_EGG);
                         entries.add(ModItems.SCP_131_SPAWN_EGG);
+                        entries.add(ModItems.SCP_008_SPAWN_EGG);
+                        entries.add(ModItems.SCP_303_SPAWN_EGG);
+                        entries.add(ModItems.SCP_966_SPAWN_EGG);
+                        entries.add(ModItems.SCP_012_SPAWN_EGG);
+                        entries.add(ModItems.SCP_914_SPAWN_EGG);
+                        entries.add(ModItems.SCP_1025_SPAWN_EGG);
                     })
                     .build()
     );

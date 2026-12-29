@@ -28,6 +28,12 @@ import net.scpfoundation.mod.entity.Scp3199Entity;
 import net.scpfoundation.mod.entity.Scp066Entity;
 import net.scpfoundation.mod.entity.Scp2521Entity;
 import net.scpfoundation.mod.entity.Scp131Entity;
+import net.scpfoundation.mod.entity.Scp008Entity;
+import net.scpfoundation.mod.entity.Scp303Entity;
+import net.scpfoundation.mod.entity.Scp966Entity;
+import net.scpfoundation.mod.entity.Scp012Entity;
+import net.scpfoundation.mod.entity.Scp914Entity;
+import net.scpfoundation.mod.entity.Scp1025Entity;
 
 public class ModEntities {
     public static final EntityType<Scp173Entity> SCP_173 = Registry.register(
@@ -219,7 +225,61 @@ public class ModEntities {
                     .build()
     );
 
+    public static final EntityType<Scp008Entity> SCP_008 = Registry.register(
+            Registries.ENTITY_TYPE,
+            ScpMod.id("scp_008"),
+            FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp008Entity::new)
+                    .dimensions(EntityDimensions.fixed(0.65f, 1.80f))
+                    .trackRangeBlocks(64)
+                    .build()
+    );
+
+    public static final EntityType<Scp303Entity> SCP_303 = Registry.register(
+            Registries.ENTITY_TYPE,
+            ScpMod.id("scp_303"),
+            FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp303Entity::new)
+                    .dimensions(EntityDimensions.fixed(0.65f, 2.05f))
+                    .trackRangeBlocks(64)
+                    .build()
+    );
+
+    public static final EntityType<Scp966Entity> SCP_966 = Registry.register(
+            Registries.ENTITY_TYPE,
+            ScpMod.id("scp_966"),
+            FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp966Entity::new)
+                    .dimensions(EntityDimensions.fixed(0.60f, 1.85f))
+                    .trackRangeBlocks(64)
+                    .build()
+    );
+
+    public static final EntityType<Scp012Entity> SCP_012 = Registry.register(
+            Registries.ENTITY_TYPE,
+            ScpMod.id("scp_012"),
+            FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp012Entity::new)
+                    .dimensions(EntityDimensions.fixed(0.70f, 1.35f))
+                    .trackRangeBlocks(64)
+                    .build()
+    );
+
+    public static final EntityType<Scp914Entity> SCP_914 = Registry.register(
+            Registries.ENTITY_TYPE,
+            ScpMod.id("scp_914"),
+            FabricEntityTypeBuilder.create(SpawnGroup.CREATURE, Scp914Entity::new)
+                    .dimensions(EntityDimensions.fixed(1.90f, 2.60f))
+                    .trackRangeBlocks(64)
+                    .build()
+    );
+
+    public static final EntityType<Scp1025Entity> SCP_1025 = Registry.register(
+            Registries.ENTITY_TYPE,
+            ScpMod.id("scp_1025"),
+            FabricEntityTypeBuilder.create(SpawnGroup.CREATURE, Scp1025Entity::new)
+                    .dimensions(EntityDimensions.fixed(0.55f, 0.80f))
+                    .trackRangeBlocks(64)
+                    .build()
+    );
+
     public static void register() {
-        ScpMod.LOGGER.info("Registered {} SCP entities", 21);
+        ScpMod.LOGGER.info("Registered {} SCP entities", 27);
     }
 }
