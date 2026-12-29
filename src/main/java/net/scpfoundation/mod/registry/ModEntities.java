@@ -43,7 +43,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_096"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp096Entity::new)
-                    .dimensions(EntityDimensions.fixed(0.70f, 2.35f))
+                    .dimensions(EntityDimensions.fixed(0.65f, 2.38f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -52,7 +52,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_049"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp049Entity::new)
-                    .dimensions(EntityDimensions.fixed(0.65f, 1.95f))
+                    .dimensions(EntityDimensions.fixed(0.65f, 1.90f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -61,7 +61,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_106"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp106Entity::new)
-                    .dimensions(EntityDimensions.fixed(0.70f, 1.90f))
+                    .dimensions(EntityDimensions.fixed(0.65f, 1.75f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -70,7 +70,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_682"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp682Entity::new)
-                    .dimensions(EntityDimensions.fixed(3.60f, 2.63f))
+                    .dimensions(EntityDimensions.fixed(3.27f, 3.35f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -79,7 +79,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_999"),
             FabricEntityTypeBuilder.create(SpawnGroup.CREATURE, Scp999Entity::new)
-                    .dimensions(EntityDimensions.fixed(0.90f, 0.65f))
+                    .dimensions(EntityDimensions.fixed(1.90f, 1.00f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -88,7 +88,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_079"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp079Entity::new)
-                    .dimensions(EntityDimensions.fixed(0.90f, 1.20f))
+                    .dimensions(EntityDimensions.fixed(0.50f, 0.45f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -97,7 +97,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_939"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp939Entity::new)
-                    .dimensions(EntityDimensions.fixed(1.00f, 1.15f))
+                    .dimensions(EntityDimensions.fixed(1.20f, 2.20f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -106,7 +106,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_3008_2"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp3008_2Entity::new)
-                    .dimensions(EntityDimensions.fixed(0.75f, 2.75f))
+                    .dimensions(EntityDimensions.fixed(0.75f, 2.50f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -115,7 +115,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_035"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp035Entity::new)
-                    .dimensions(EntityDimensions.fixed(0.70f, 1.95f))
+                    .dimensions(EntityDimensions.fixed(0.65f, 1.80f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -124,7 +124,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_087"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp087Entity::new)
-                    .dimensions(EntityDimensions.fixed(0.65f, 1.90f))
+                    .dimensions(EntityDimensions.fixed(0.45f, 0.45f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -133,7 +133,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_1471"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp1471Entity::new)
-                    .dimensions(EntityDimensions.fixed(0.70f, 2.20f))
+                    .dimensions(EntityDimensions.fixed(0.70f, 2.25f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -142,7 +142,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_058"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp058Entity::new)
-                    .dimensions(EntityDimensions.fixed(1.00f, 1.20f))
+                    .dimensions(EntityDimensions.fixed(1.40f, 1.10f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -151,7 +151,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_610"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp610Entity::new)
-                    .dimensions(EntityDimensions.fixed(0.95f, 1.85f))
+                    .dimensions(EntityDimensions.fixed(0.85f, 1.81f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -160,7 +160,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_1048"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp1048Entity::new)
-                    .dimensions(EntityDimensions.fixed(0.60f, 0.95f))
+                    .dimensions(EntityDimensions.fixed(0.35f, 0.40f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -169,7 +169,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_082"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp082Entity::new)
-                    .dimensions(EntityDimensions.fixed(1.05f, 2.55f))
+                    .dimensions(EntityDimensions.fixed(1.05f, 2.40f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -178,7 +178,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_457"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp457Entity::new)
-                    .dimensions(EntityDimensions.fixed(0.70f, 2.00f))
+                    .dimensions(EntityDimensions.fixed(0.65f, 1.80f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -187,7 +187,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_3199"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp3199Entity::new)
-                    .dimensions(EntityDimensions.fixed(0.75f, 2.05f))
+                    .dimensions(EntityDimensions.fixed(1.00f, 2.90f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -196,7 +196,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_066"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp066Entity::new)
-                    .dimensions(EntityDimensions.fixed(0.85f, 0.85f))
+                    .dimensions(EntityDimensions.fixed(0.40f, 0.40f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -205,7 +205,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_2521"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, Scp2521Entity::new)
-                    .dimensions(EntityDimensions.fixed(0.70f, 2.55f))
+                    .dimensions(EntityDimensions.fixed(0.65f, 2.35f))
                     .trackRangeBlocks(64)
                     .build()
     );
@@ -214,7 +214,7 @@ public class ModEntities {
             Registries.ENTITY_TYPE,
             ScpMod.id("scp_131"),
             FabricEntityTypeBuilder.create(SpawnGroup.CREATURE, Scp131Entity::new)
-                    .dimensions(EntityDimensions.fixed(0.60f, 0.55f))
+                    .dimensions(EntityDimensions.fixed(0.35f, 0.35f))
                     .trackRangeBlocks(64)
                     .build()
     );

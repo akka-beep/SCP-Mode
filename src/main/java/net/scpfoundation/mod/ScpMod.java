@@ -44,7 +44,7 @@ public class ScpMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("Initializing {} v{}", "SCP Foundation Containment", "0.2");
+        LOGGER.info("Initializing {} v{}", "SCP Foundation Containment", "0.25");
         ModBlocks.register();
         ModItems.register();
         ModEntities.register();

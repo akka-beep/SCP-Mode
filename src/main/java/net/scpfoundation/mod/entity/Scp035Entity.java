@@ -13,6 +13,8 @@ import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.Text;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 public class Scp035Entity extends HostileEntity {
@@ -33,7 +35,7 @@ public class Scp035Entity extends HostileEntity {
     @Override
     protected void initGoals() {
         this.goalSelector.add(0, new SwimGoal(this));
-        this.goalSelector.add(1, new MeleeAttackGoal(this, 1.05, false));
+        this.goalSelector.add(1, new MeleeAttackGoal(this, 1.08, false));
         this.goalSelector.add(4, new WanderAroundFarGoal(this, 0.7));
         this.targetSelector.add(1, new ActiveTargetGoal<>(this, PlayerEntity.class, true));
     }
@@ -43,12 +45,23 @@ public class Scp035Entity extends HostileEntity {
         super.tick();
         if (this.getWorld().isClient) return;
 
-        if (this.age % 40 == 0) {
+        if (this.age % 30 == 0) {
             for (PlayerEntity player : this.getWorld().getPlayers()) {
                 if (player.isCreative() || player.isSpectator()) continue;
-                if (player.squaredDistanceTo(this) <= AURA_RADIUS * AURA_RADIUS) {
-                    player.addStatusEffect(new StatusEffectInstance(StatusEffects.NAUSEA, 100, 0));
-                    player.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, 80, 0));
+                double distSq = player.squaredDistanceTo(this);
+                if (distSq <= AURA_RADIUS * AURA_RADIUS) {
+                    player.addStatusEffect(new StatusEffectInstance(StatusEffects.NAUSEA, 110, 0));
+                    player.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, 90, 0));
+                    // Subtle hypnotic pull when player stares directly at the mask
+                    Vec3d look = player.getRotationVec(1.0F).normalize();
+                    Vec3d toMask = this.getEyePos().subtract(player.getEyePos()).normalize();
+                    if (look.dotProduct(toMask) > 0.85 && distSq > 4.0) {
+                        player.addVelocity(toMask.x * 0.18, 0.02, toMask.z * 0.18);
+                        player.velocityModified = true;
+                        if (this.age % 180 == 0) {
+                            player.sendMessage(Text.literal("[SCP-035] «Подойди ближе... просто примерь меня.»"), true);
+                        }
+                    }
                 }
             }
         }
@@ -59,7 +72,8 @@ public class Scp035Entity extends HostileEntity {
         boolean hit = super.tryAttack(target);
         if (hit && target instanceof LivingEntity living) {
             this.playAttackSound();
-            living.addStatusEffect(new StatusEffectInstance(StatusEffects.WITHER, 100, 0));
+            living.addStatusEffect(new StatusEffectInstance(StatusEffects.WITHER, 110, 0));
+            living.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, 80, 0));
         }
         return hit;
     }

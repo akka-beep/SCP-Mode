@@ -31,47 +31,50 @@ public class Scp058Model extends SinglePartEntityModel<Scp058Entity> {
         ModelPartData root = data.getRoot();
         ModelPartData body = root.addChild("body",
                 ModelPartBuilder.create()
-                        .uv(0, 0).cuboid(-4.8f, -5.5f, -4.8f, 9.6f, 9.5f, 9.6f)
-                        .uv(77, 0).cuboid(-3.4f, 3.5f, -3.4f, 6.8f, 3.0f, 6.8f)
-                        .uv(17, 21).cuboid(-2.6f, -8.5f, -2.2f, 2.2f, 3.2f, 2.2f)
-                        .uv(30, 21).cuboid(0.6f, -8.0f, -1.0f, 2.0f, 2.8f, 2.0f)
-                        .uv(39, 21).cuboid(-0.8f, -7.5f, 1.4f, 1.8f, 2.2f, 1.8f),
+                        .uv(0, 0).cuboid(-3.1f, -3.2f, -3.1f, 6.2f, 6.0f, 6.2f)
+                        .uv(0, 14).cuboid(-2.2f, 2.5f, -2.2f, 4.4f, 2.2f, 4.4f)
+                        .uv(21, 14).cuboid(-1.8f, -5.4f, -1.4f, 1.6f, 2.4f, 1.6f)
+                        .uv(41, 14).cuboid(0.4f, -5.0f, -0.6f, 1.4f, 2.0f, 1.4f)
+                        .uv(50, 14).cuboid(-16.5f, -0.8f, -10.0f, 14.0f, 1.2f, 1.2f)
+                        .uv(83, 14).cuboid(2.5f, -0.8f, -10.0f, 14.0f, 1.2f, 1.2f)
+                        .uv(0, 23).cuboid(-15.5f, 1.0f, 7.5f, 13.0f, 1.2f, 1.2f)
+                        .uv(31, 23).cuboid(2.5f, 1.0f, 7.5f, 13.0f, 1.2f, 1.2f),
                 ModelTransform.pivot(0.0f, 12.0f, 0.0f));
 
         ModelPartData tail_1 = root.addChild("tail_1",
                 ModelPartBuilder.create()
-                        .uv(106, 0).cuboid(-1.2f, -1.2f, 0.0f, 2.4f, 2.4f, 6.5f),
-                ModelTransform.of(0.0f, 10.0f, 4.6f, 0.450f, 0.000f, 0.000f));
+                        .uv(65, 0).cuboid(-1.0f, -1.0f, 0.0f, 2.0f, 2.0f, 9.5f),
+                ModelTransform.of(0.0f, 10.5f, 3.0f, 0.420f, 0.000f, 0.000f));
 
         ModelPartData tail_2 = tail_1.addChild("tail_2",
                 ModelPartBuilder.create()
-                        .uv(0, 21).cuboid(-0.9f, -0.9f, 0.0f, 1.8f, 1.8f, 5.8f)
-                        .uv(48, 21).cuboid(-0.5f, -0.5f, 5.6f, 1.0f, 1.0f, 3.2f),
-                ModelTransform.of(0.0f, 0.0f, 6.2f, 0.750f, 0.000f, 0.000f));
+                        .uv(90, 0).cuboid(-0.8f, -0.8f, 0.0f, 1.6f, 1.6f, 8.5f)
+                        .uv(30, 14).cuboid(-0.5f, -0.5f, 8.2f, 1.0f, 1.0f, 4.0f),
+                ModelTransform.of(0.0f, 0.0f, 9.2f, 0.680f, 0.000f, 0.000f));
 
         ModelPartData front_right_leg = root.addChild("front_right_leg",
                 ModelPartBuilder.create()
-                        .uv(59, 21).cuboid(-4.8f, -1.0f, -1.0f, 5.0f, 2.0f, 2.0f)
-                        .uv(41, 0).cuboid(-5.4f, 0.8f, -0.9f, 1.8f, 9.2f, 1.8f),
-                ModelTransform.pivot(-4.6f, 14.0f, -3.2f));
+                        .uv(62, 23).cuboid(-12.0f, -1.0f, -1.0f, 12.2f, 1.8f, 1.8f)
+                        .uv(29, 0).cuboid(-13.2f, 0.6f, -0.9f, 1.8f, 10.4f, 1.8f),
+                ModelTransform.pivot(-2.8f, 13.0f, -2.0f));
 
         ModelPartData front_left_leg = root.addChild("front_left_leg",
                 ModelPartBuilder.create()
-                        .uv(74, 21).cuboid(-0.2f, -1.0f, -1.0f, 5.0f, 2.0f, 2.0f)
-                        .uv(50, 0).cuboid(3.6f, 0.8f, -0.9f, 1.8f, 9.2f, 1.8f),
-                ModelTransform.pivot(4.6f, 14.0f, -3.2f));
+                        .uv(93, 23).cuboid(-0.2f, -1.0f, -1.0f, 12.2f, 1.8f, 1.8f)
+                        .uv(38, 0).cuboid(11.4f, 0.6f, -0.9f, 1.8f, 10.4f, 1.8f),
+                ModelTransform.pivot(2.8f, 13.0f, -2.0f));
 
         ModelPartData back_right_leg = root.addChild("back_right_leg",
                 ModelPartBuilder.create()
-                        .uv(89, 21).cuboid(-4.8f, -1.0f, -1.0f, 5.0f, 2.0f, 2.0f)
-                        .uv(59, 0).cuboid(-5.4f, 0.8f, -0.9f, 1.8f, 9.2f, 1.8f),
-                ModelTransform.pivot(-4.6f, 14.0f, 3.2f));
+                        .uv(0, 28).cuboid(-12.0f, -1.0f, -1.0f, 12.2f, 1.8f, 1.8f)
+                        .uv(47, 0).cuboid(-13.2f, 0.6f, -0.9f, 1.8f, 10.4f, 1.8f),
+                ModelTransform.pivot(-2.8f, 13.0f, 2.0f));
 
         ModelPartData back_left_leg = root.addChild("back_left_leg",
                 ModelPartBuilder.create()
-                        .uv(104, 21).cuboid(-0.2f, -1.0f, -1.0f, 5.0f, 2.0f, 2.0f)
-                        .uv(68, 0).cuboid(3.6f, 0.8f, -0.9f, 1.8f, 9.2f, 1.8f),
-                ModelTransform.pivot(4.6f, 14.0f, 3.2f));
+                        .uv(31, 28).cuboid(-0.2f, -1.0f, -1.0f, 12.2f, 1.8f, 1.8f)
+                        .uv(56, 0).cuboid(11.4f, 0.6f, -0.9f, 1.8f, 10.4f, 1.8f),
+                ModelTransform.pivot(2.8f, 13.0f, 2.0f));
         return TexturedModelData.of(data, 128, 128);
     }
 

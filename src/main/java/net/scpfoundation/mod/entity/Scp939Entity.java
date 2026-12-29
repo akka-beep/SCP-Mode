@@ -29,15 +29,21 @@ public class Scp939Entity extends HostileEntity {
                 .add(EntityAttributes.GENERIC_MAX_HEALTH, 150.0)
                 .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 19.0)
                 .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.36)
-                .add(EntityAttributes.GENERIC_FOLLOW_RANGE, 44.0);
+                .add(EntityAttributes.GENERIC_FOLLOW_RANGE, 48.0);
     }
 
     @Override
     protected void initGoals() {
         this.goalSelector.add(0, new SwimGoal(this));
-        this.goalSelector.add(1, new MeleeAttackGoal(this, 1.25, false));
+        this.goalSelector.add(1, new MeleeAttackGoal(this, 1.3, false));
         this.goalSelector.add(4, new WanderAroundFarGoal(this, 0.85));
-        this.targetSelector.add(1, new ActiveTargetGoal<>(this, PlayerEntity.class, true));
+        this.targetSelector.add(1, new ActiveTargetGoal<>(this, PlayerEntity.class, 10, true, false, e -> {
+            // Blind pack predator: sneaking players beyond 5 blocks stay hidden!
+            if (e instanceof PlayerEntity p && p.isSneaking() && this.squaredDistanceTo(p) > 25.0) {
+                return false;
+            }
+            return true;
+        }));
     }
 
     @Override
@@ -49,15 +55,16 @@ public class Scp939Entity extends HostileEntity {
         LivingEntity target = this.getTarget();
         if (target != null && lungeTimer >= LUNGE_COOLDOWN && this.isOnGround()) {
             double distSq = this.squaredDistanceTo(target);
-            if (distSq > 16.0 && distSq < 144.0) {
+            if (distSq > 14.0 && distSq < 196.0) {
                 lungeTimer = 0;
                 Vec3d dir = target.getPos().subtract(this.getPos()).normalize();
-                this.setVelocity(dir.x * 0.95, 0.36, dir.z * 0.95);
+                this.setVelocity(dir.x * 1.0, 0.38, dir.z * 1.0);
                 this.playAttackSound();
             }
         }
-        if (this.age % 220 == 0 && target == null) {
-            this.playSound(SoundEvents.ENTITY_VILLAGER_AMBIENT, 0.9f, 0.85f);
+        if (this.age % 200 == 0 && target == null) {
+            SoundEvent lure = this.random.nextBoolean() ? SoundEvents.ENTITY_VILLAGER_AMBIENT : SoundEvents.ENTITY_PLAYER_HURT;
+            this.playSound(lure, 0.9f, 0.9f);
         }
     }
 
@@ -66,8 +73,8 @@ public class Scp939Entity extends HostileEntity {
         boolean hit = super.tryAttack(target);
         if (hit && target instanceof LivingEntity living) {
             this.playAttackSound();
-            living.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 80, 0));
-            living.addStatusEffect(new StatusEffectInstance(StatusEffects.DARKNESS, 100, 0));
+            living.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 90, 0));
+            living.addStatusEffect(new StatusEffectInstance(StatusEffects.DARKNESS, 110, 0));
         }
         return hit;
     }

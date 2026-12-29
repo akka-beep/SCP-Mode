@@ -1,7 +1,9 @@
 package net.scpfoundation.mod.entity;
 
+import net.minecraft.entity.AreaEffectCloudEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.*;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
@@ -10,9 +12,14 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.HostileEntity;
+import net.minecraft.entity.mob.ZombieEntity;
+import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.registry.Registries;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.Text;
 import net.minecraft.world.World;
 
 public class Scp610Entity extends HostileEntity {
@@ -34,20 +41,50 @@ public class Scp610Entity extends HostileEntity {
     @Override
     protected void initGoals() {
         this.goalSelector.add(0, new SwimGoal(this));
-        this.goalSelector.add(1, new MeleeAttackGoal(this, 1.1, false));
+        this.goalSelector.add(1, new MeleeAttackGoal(this, 1.12, false));
         this.goalSelector.add(4, new WanderAroundFarGoal(this, 0.75));
         this.targetSelector.add(1, new ActiveTargetGoal<>(this, PlayerEntity.class, true));
+        this.targetSelector.add(2, new ActiveTargetGoal<>(this, VillagerEntity.class, true));
     }
 
     @Override
     public boolean tryAttack(Entity target) {
         boolean hit = super.tryAttack(target);
         if (hit && target instanceof LivingEntity living) {
-            living.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, INFECTION_TICKS, 0));
-            living.addStatusEffect(new StatusEffectInstance(StatusEffects.HUNGER, INFECTION_TICKS, 1));
+            boolean hasHazmat = Registries.ITEM.getId(living.getEquippedStack(EquipmentSlot.CHEST).getItem()).getPath().startsWith("hazmat_");
+            int dur = hasHazmat ? INFECTION_TICKS / 2 : INFECTION_TICKS;
+            living.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, dur, hasHazmat ? 0 : 1));
+            living.addStatusEffect(new StatusEffectInstance(StatusEffects.HUNGER, dur, 1));
             this.playAttackSound();
         }
         return hit;
+    }
+
+    @Override
+    public boolean onKilledOther(ServerWorld world, LivingEntity other) {
+        if (other instanceof VillagerEntity) {
+            ZombieEntity infected = EntityType.ZOMBIE.create(world);
+            if (infected != null) {
+                infected.refreshPositionAndAngles(other.getX(), other.getY(), other.getZ(), other.getYaw(), 0.0f);
+                infected.setCustomName(Text.literal("SCP-610-A"));
+                infected.addStatusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, 12000, 0));
+                world.spawnEntity(infected);
+            }
+        }
+        return super.onKilledOther(world, other);
+    }
+
+    @Override
+    public void onDeath(DamageSource damageSource) {
+        super.onDeath(damageSource);
+        if (!this.getWorld().isClient && this.getWorld() instanceof ServerWorld sw) {
+            AreaEffectCloudEntity cloud = new AreaEffectCloudEntity(sw, this.getX(), this.getY(), this.getZ());
+            cloud.setRadius(3.0f);
+            cloud.setDuration(140);
+            cloud.setWaitTime(10);
+            cloud.addEffect(new StatusEffectInstance(StatusEffects.POISON, 100, 0));
+            sw.spawnEntity(cloud);
+        }
     }
 
     protected void playAttackSound() {

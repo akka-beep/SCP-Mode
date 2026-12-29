@@ -21,16 +21,16 @@ public class Scp087Model extends SinglePartEntityModel<Scp087Entity> {
         ModelPartData root = data.getRoot();
         ModelPartData head = root.addChild("head",
                 ModelPartBuilder.create()
-                        .uv(29, 0).cuboid(-4.2f, -5.5f, -2.6f, 8.4f, 10.5f, 3.4f)
-                        .uv(0, 0).cuboid(-4.6f, -6.0f, 0.4f, 9.2f, 11.5f, 3.6f),
-                ModelTransform.pivot(0.0f, 6.0f, 0.0f));
+                        .uv(52, 0).cuboid(-1.6f, -2.0f, -1.2f, 3.2f, 4.0f, 1.6f)
+                        .uv(24, 0).cuboid(-2.2f, -2.5f, 0.2f, 4.4f, 5.0f, 2.0f),
+                ModelTransform.pivot(0.0f, 3.5f, 0.0f));
 
         ModelPartData body = root.addChild("body",
                 ModelPartBuilder.create()
-                        .uv(56, 0).cuboid(-4.0f, 0.0f, -1.8f, 8.0f, 5.5f, 4.0f)
-                        .uv(81, 0).cuboid(-3.2f, 5.0f, -1.2f, 6.4f, 5.0f, 3.2f)
-                        .uv(104, 0).cuboid(-2.0f, 9.5f, -0.8f, 4.0f, 3.0f, 1.6f),
-                ModelTransform.pivot(0.0f, 11.5f, 0.0f));
+                        .uv(39, 0).cuboid(-2.0f, 0.0f, -0.9f, 4.0f, 4.5f, 2.0f)
+                        .uv(11, 0).cuboid(-1.6f, 4.2f, -0.7f, 3.2f, 5.5f, 1.6f)
+                        .uv(0, 0).cuboid(-1.2f, 9.5f, -0.5f, 2.4f, 7.5f, 1.2f),
+                ModelTransform.pivot(0.0f, 7.0f, 0.0f));
         return TexturedModelData.of(data, 128, 128);
     }
 

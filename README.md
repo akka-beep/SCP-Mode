@@ -41,7 +41,7 @@
 ```bash
 gradle build
 ```
-Готовый мод появится в папке `build/libs/scpmod-0.2.jar`.
+Готовый мод появится в папке `build/libs/scpmod-0.25.jar`.
 
 ## Установка в Minecraft 1.20.1
 1. Установите **Fabric Loader 0.14.21+** и **Fabric API 0.88.1+1.20.1**.

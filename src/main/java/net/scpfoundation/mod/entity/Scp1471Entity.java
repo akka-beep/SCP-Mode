@@ -11,6 +11,8 @@ import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.Vec3d;
@@ -47,11 +49,17 @@ public class Scp1471Entity extends HostileEntity {
 
         stalkTimer++;
         LivingEntity target = this.getTarget();
-        if (target != null && stalkTimer >= STALK_COOLDOWN_TICKS && this.squaredDistanceTo(target) > 25 && this.squaredDistanceTo(target) < 900) {
-            stalkTimer = 0;
-            Vec3d back = target.getRotationVec(1.0F).multiply(-2.6);
-            this.teleport(target.getX() + back.x, target.getY(), target.getZ() + back.z);
-            this.playAttackSound();
+        if (target != null && stalkTimer >= STALK_COOLDOWN_TICKS) {
+            double distSq = this.squaredDistanceTo(target);
+            if (distSq > 25 && distSq < 900) {
+                stalkTimer = 0;
+                if (this.getWorld() instanceof ServerWorld sw) {
+                    sw.spawnParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 1.1, this.getZ(), 10, 0.3, 0.7, 0.3, 0.02);
+                }
+                Vec3d back = target.getRotationVec(1.0F).multiply(-2.8);
+                this.teleport(target.getX() + back.x, target.getY(), target.getZ() + back.z);
+                this.playAttackSound();
+            }
         }
     }
 
@@ -59,7 +67,8 @@ public class Scp1471Entity extends HostileEntity {
     public boolean tryAttack(Entity target) {
         boolean hit = super.tryAttack(target);
         if (hit && target instanceof LivingEntity living) {
-            living.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, 50, 0));
+            living.addStatusEffect(new StatusEffectInstance(StatusEffects.DARKNESS, 90, 0));
+            living.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 60, 0));
             this.playAttackSound();
         }
         return hit;
